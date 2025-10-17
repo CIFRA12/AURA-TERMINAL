@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA A2.0 - AI-Native Market Terminal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>AURA A2.0</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#agents" class="nav-link">Agents</a>
+                <a href="#community" class="nav-link">Community</a>
+                <a href="#status" class="nav-link">Status</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    The Future of <span class="gradient-text">Market Intelligence</span>
+                </h1>
+                <p class="hero-subtitle">
+                    AURA A2.0 is an AI-native market terminal that outclasses legacy charting suites. 
+                    Unifying agent intelligence, real-time analytics, community insights, and desktop integration.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Get Early Access</button>
+                    <button class="btn btn-secondary">Watch Demo</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>4</h3>
+                        <p>Core Pillars</p>
+                    </div>
+                        <div class="stat">
+                        <h3>Live</h3>
+                        <p>Real-time Data</p>
+                    </div>
+                    <div class="stat">
+                        <h3>AI</h3>
+                        <p>Native Intelligence</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="terminal-mockup">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="btn-close"></span>
+                            <span class="btn-minimize"></span>
+                            <span class="btn-maximize"></span>
+                        </div>
+                        <div class="terminal-title">AURA A2.0 Terminal</div>
+                    </div>
+                    <div class="terminal-content">
+                        <div class="chart-area">
+                            <div class="chart-line"></div>
+                            <div class="chart-line"></div>
+                            <div class="chart-line"></div>
+                        </div>
+                        <div class="agent-cards">
+                            <div class="agent-card active">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Flow Sentinel</span>
+                            </div>
+                            <div class="agent-card">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Macro Strategist</span>
+                            </div>
+                            <div class="agent-card">
+                                <i class="fas fa-brain"></i>
+                                <span>Sentiment Oracle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Four Pillars of Excellence</h2>
+                <p>Revolutionary features that redefine market analysis</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Agent Intelligence</h3>
+                    <p>Persona-based agents deliver live insights from liquidity, macro, and sentiment signals. Meet Flow Sentinel, Macro Strategist, Sentiment Oracle, and Risk Guardian.</p>
+                    <ul class="feature-list">
+                        <li>Real-time market analysis</li>
+                        <li>AI-powered insights</li>
+                        <li>Multi-agent collaboration</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Market Analytics</h3>
+                    <p>Real-time overlays including heat maps, replay functionality, and intelligent alerts driven by our advanced ingestion stack (Kafka/Redis/Timescale).</p>
+                    <ul class="feature-list">
+                        <li>Live heat maps</li>
+                        <li>Market replay</li>
+                        <li>Smart alerts</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Link</h3>
+                    <p>Supabase-authenticated rooms, livestream preparation, monetized groups, and feedback loops that connect traders worldwide.</p>
+                    <ul class="feature-list">
+                        <li>Secure authentication</li>
+                        <li>Live collaboration</li>
+                        <li>Monetized insights</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Desktop Shell</h3>
+                    <p>Electron app mirroring the web terminal, enabling operators to test offline builds before release with full desktop integration.</p>
+                    <ul class="feature-list">
+                        <li>Offline capabilities</li>
+                        <li>Desktop integration</li>
+                        <li>Pre-release testing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section id="agents" class="agents">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Your AI Agents</h2>
+                <p>Specialized intelligence for every aspect of market analysis</p>
+            </div>
+            <div class="agents-grid">
+                <div class="agent-profile">
+                    <div class="agent-avatar">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Flow Sentinel</h3>
+                    <p>Monitors liquidity flows and market microstructure to identify optimal entry and exit points.</p>
+                    <div class="agent-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+                <div class="agent-profile">
+                    <div class="agent-avatar">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Macro Strategist</h3>
+                    <p>Analyzes global economic indicators and central bank policies to forecast market trends.</p>
+                    <div class="agent-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+                <div class="agent-profile">
+                    <div class="agent-avatar">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Sentiment Oracle</h3>
+                    <p>Processes social media, news sentiment, and market psychology to gauge market mood.</p>
+                    <div class="agent-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+                <div class="agent-profile">
+                    <div class="agent-avatar">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3>Risk Guardian</h3>
+                    <p>Continuously monitors portfolio risk and provides real-time risk management insights.</p>
+                    <div class="agent-status">
+                        <span class="status-indicator active"></span>
+                        <span>Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Status Section -->
+    <section id="status" class="status">
+        <div class="container">
+            <div class="section-header">
+                <h2>Development Status</h2>
+                <p>Current progress and upcoming milestones</p>
+            </div>
+            <div class="status-timeline">
+                <div class="status-item completed">
+                    <div class="status-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="status-content">
+                        <h3>AgentRuns GraphQL Query</h3>
+                        <p>Insight cards ready to replace placeholders with live data integration.</p>
+                    </div>
+                </div>
+                <div class="status-item completed">
+                    <div class="status-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="status-content">
+                        <h3>Onboarding System</h3>
+                        <p>User preferences successfully writing to Supabase metadata for personalized experience.</p>
+                    </div>
+                </div>
+                <div class="status-item in-progress">
+                    <div class="status-icon">
+                        <i class="fas fa-cog fa-spin"></i>
+                    </div>
+                    <div class="status-content">
+                        <h3>Community Backend</h3>
+                        <p>Community surfaces await backend endpoints for full functionality.</p>
+                    </div>
+                </div>
+                <div class="status-item in-progress">
+                    <div class="status-icon">
+                        <i class="fas fa-cog fa-spin"></i>
+                    </div>
+                    <div class="status-content">
+                        <h3>Electron Packaging</h3>
+                        <p>Desktop dev shell ensures parity; packaging strategy in development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Experience the Future?</h2>
+                <p>Join the early access program and be among the first to experience AURA A2.0</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large">Request Early Access</button>
+                    <button class="btn btn-outline btn-large">View Documentation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AURA A2.0</h3>
+                    <p>AI-native market terminal that outclasses legacy charting suites.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#agents">Agents</a></li>
+                        <li><a href="#status">Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AURA A2.0. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

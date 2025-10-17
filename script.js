@@ -29,7 +29,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Navbar background on scroll
+// Navbar background change on scroll
 window.addEventListener('scroll', () => {
     const navbar = document.querySelector('.navbar');
     if (window.scrollY > 50) {
@@ -54,11 +54,11 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Animate elements on scroll
+// Observe elements for animation
 document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.feature-card, .agent-profile, .status-item');
+    const animatedElements = document.querySelectorAll('.feature-card, .agent-profile, .status-item');
     
-    animateElements.forEach(el => {
+    animatedElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
         el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Terminal animation
-document.addEventListener('DOMContentLoaded', () => {
+function animateTerminal() {
     const agentCards = document.querySelectorAll('.agent-card');
     let currentIndex = 0;
     
@@ -75,8 +75,11 @@ document.addEventListener('DOMContentLoaded', () => {
         agentCards.forEach(card => card.classList.remove('active'));
         agentCards[currentIndex].classList.add('active');
         currentIndex = (currentIndex + 1) % agentCards.length;
-    }, 3000);
-});
+    }, 2000);
+}
+
+// Start terminal animation when page loads
+document.addEventListener('DOMContentLoaded', animateTerminal);
 
 // Parallax effect for hero section
 window.addEventListener('scroll', () => {
@@ -89,159 +92,194 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Button hover effects
-document.querySelectorAll('.btn').forEach(btn => {
-    btn.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-2px)';
-    });
-    
-    btn.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0)';
-    });
-});
-
-// Feature card hover effects
-document.querySelectorAll('.feature-card').forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
-
-// Agent profile hover effects
-document.querySelectorAll('.agent-profile').forEach(profile => {
-    profile.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    profile.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
-
-// Status timeline animation
-document.addEventListener('DOMContentLoaded', () => {
-    const statusItems = document.querySelectorAll('.status-item');
-    
-    const statusObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateX(0)';
-                }, index * 200);
-            }
-        });
-    }, { threshold: 0.1 });
-    
-    statusItems.forEach(item => {
-        item.style.opacity = '0';
-        item.style.transform = 'translateX(-50px)';
-        item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        statusObserver.observe(item);
-    });
-});
-
-// Typing effect for hero title
-document.addEventListener('DOMContentLoaded', () => {
-    const title = document.querySelector('.hero-title');
-    if (title) {
-        const text = title.textContent;
-        title.textContent = '';
+// Button click animations
+document.querySelectorAll('.btn').forEach(button => {
+    button.addEventListener('click', function(e) {
+        // Create ripple effect
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
         
-        let i = 0;
-        const typeWriter = () => {
-            if (i < text.length) {
-                title.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 50);
-            }
-        };
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple');
         
-        setTimeout(typeWriter, 1000);
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    });
+});
+
+// Add ripple effect CSS
+const style = document.createElement('style');
+style.textContent = `
+    .btn {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        pointer-events: none;
+    }
+    
+    @keyframes ripple-animation {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Typing animation for hero title
+function typeWriter(element, text, speed = 100) {
+    let i = 0;
+    element.innerHTML = '';
+    
+    function type() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    
+    type();
+}
+
+// Initialize typing animation when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+        const originalText = heroTitle.innerHTML;
+        setTimeout(() => {
+            typeWriter(heroTitle, originalText, 50);
+        }, 1000);
     }
 });
 
 // Counter animation for stats
-document.addEventListener('DOMContentLoaded', () => {
-    const stats = document.querySelectorAll('.stat h3');
+function animateCounters() {
+    const counters = document.querySelectorAll('.stat h3');
     
-    const animateCounter = (element, target) => {
-        let current = 0;
-        const increment = target / 50;
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                current = target;
-                clearInterval(timer);
-            }
-            element.textContent = Math.floor(current);
-        }, 30);
-    };
-    
-    const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const text = entry.target.textContent;
-                if (text === '4') {
-                    animateCounter(entry.target, 4);
+    counters.forEach(counter => {
+        const target = counter.textContent;
+        const isNumber = !isNaN(target);
+        
+        if (isNumber) {
+            const finalNumber = parseInt(target);
+            let current = 0;
+            const increment = finalNumber / 50;
+            
+            const updateCounter = () => {
+                if (current < finalNumber) {
+                    current += increment;
+                    counter.textContent = Math.ceil(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = finalNumber;
                 }
-                statsObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    stats.forEach(stat => {
-        statsObserver.observe(stat);
+            };
+            
+            updateCounter();
+        }
     });
+}
+
+// Trigger counter animation when stats section is visible
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            animateCounters();
+            statsObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) {
+        statsObserver.observe(heroStats);
+    }
 });
 
 // Add loading animation
 window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-    
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
+    document.body.classList.add('loaded');
 });
 
-// Error handling for missing elements
-const safeQuerySelector = (selector) => {
-    try {
-        return document.querySelector(selector);
-    } catch (error) {
-        console.warn(`Element not found: ${selector}`);
-        return null;
+// Add loading styles
+const loadingStyle = document.createElement('style');
+loadingStyle.textContent = `
+    body {
+        opacity: 0;
+        transition: opacity 0.5s ease;
     }
-};
+    
+    body.loaded {
+        opacity: 1;
+    }
+`;
+document.head.appendChild(loadingStyle);
 
-// Initialize all features safely
-document.addEventListener('DOMContentLoaded', () => {
-    // Check if required elements exist before adding event listeners
-    const navToggle = safeQuerySelector('#nav-toggle');
-    const navMenu = safeQuerySelector('#nav-menu');
-    
-    if (navToggle && navMenu) {
-        navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            navToggle.classList.toggle('active');
-        });
-    }
-    
-    // Add click handlers for CTA buttons
-    const ctaButtons = document.querySelectorAll('.btn-primary, .btn-secondary');
-    ctaButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            // Add your click handling logic here
-            console.log('Button clicked:', btn.textContent);
-        });
+// Form handling (if you add forms later)
+function handleFormSubmission(form) {
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Add your form handling logic here
+        const formData = new FormData(form);
+        console.log('Form submitted:', Object.fromEntries(formData));
+        
+        // Show success message
+        const successMessage = document.createElement('div');
+        successMessage.className = 'success-message';
+        successMessage.textContent = 'Thank you for your interest! We\'ll be in touch soon.';
+        successMessage.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28ca42;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        `;
+        
+        document.body.appendChild(successMessage);
+        
+        setTimeout(() => {
+            successMessage.remove();
+        }, 3000);
     });
-});
+}
+
+// Add slideIn animation
+const slideInStyle = document.createElement('style');
+slideInStyle.textContent = `
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+`;
+document.head.appendChild(slideInStyle);
 
 // Performance optimization: Debounce scroll events
 function debounce(func, wait) {
@@ -267,3 +305,29 @@ const debouncedScrollHandler = debounce(() => {
 }, 10);
 
 window.addEventListener('scroll', debouncedScrollHandler);
+
+// Add keyboard navigation support
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        navMenu.classList.remove('active');
+        navToggle.classList.remove('active');
+    }
+});
+
+// Add focus management for accessibility
+document.addEventListener('DOMContentLoaded', () => {
+    const focusableElements = document.querySelectorAll('a, button, input, textarea, select');
+    
+    focusableElements.forEach(element => {
+        element.addEventListener('focus', () => {
+            element.style.outline = '2px solid #667eea';
+            element.style.outlineOffset = '2px';
+        });
+        
+        element.addEventListener('blur', () => {
+            element.style.outline = 'none';
+        });
+    });
+});
+
+console.log('AURA A2.0 Landing Page Loaded Successfully! 🚀');

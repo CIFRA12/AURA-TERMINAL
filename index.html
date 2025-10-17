@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AURA A2.0 — AI‑native Market Terminal</title>
+    <meta name="description" content="AURA A2.0 is an AI-native market terminal unifying agent intelligence, market analytics, community link, and a desktop shell." />
+
+    <!-- Social -->
+    <meta property="og:title" content="AURA A2.0 — AI‑native Market Terminal" />
+    <meta property="og:description" content="Agent insights. Real-time analytics. Community. Desktop parity." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind config (CDN) -->
+    <script>
+      window.tailwind = window.tailwind || {};
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Apple Color Emoji', 'Segoe UI Emoji'],
+            },
+            colors: {
+              brand: {
+                50: '#faf5ff',
+                100: '#f3e8ff',
+                200: '#e9d5ff',
+                300: '#d8b4fe',
+                400: '#c084fc',
+                500: '#a855f7',
+                600: '#9333ea',
+                700: '#7e22ce',
+                800: '#6b21a8',
+                900: '#581c87',
+              },
+            },
+            boxShadow: {
+              soft: '0 10px 30px -12px rgba(0,0,0,0.25)',
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      // Initialize theme before paint
+      (function () {
+        try {
+          const stored = localStorage.getItem('aura-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <style>
+      /* Smooth background grid */
+      .bg-grid {
+        background-image: linear-gradient(to bottom right, rgba(168, 85, 247, 0.08), rgba(59, 130, 246, 0.08));
+      }
+    </style>
+  </head>
+
+  <body class="h-full antialiased bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <!-- Nav -->
+    <header class="sticky top-0 z-40 border-b border-black/5 dark:border-white/10 bg-white/70 dark:bg-gray-950/60 backdrop-blur">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+          <span class="inline-block h-6 w-6 rounded bg-gradient-to-br from-brand-500 to-indigo-500"></span>
+          <span>AURA A2.0</span>
+          <span class="ml-2 inline-flex items-center rounded-full bg-brand-500/10 px-2 py-0.5 text-xs font-semibold text-brand-700 dark:text-brand-300 ring-1 ring-inset ring-brand-500/20">AI‑native</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700 dark:text-gray-300">
+          <a href="#agents" class="hover:text-gray-900 dark:hover:text-white">Agents</a>
+          <a href="#analytics" class="hover:text-gray-900 dark:hover:text-white">Analytics</a>
+          <a href="#community" class="hover:text-gray-900 dark:hover:text-white">Community</a>
+          <a href="#desktop" class="hover:text-gray-900 dark:hover:text-white">Desktop</a>
+          <a href="#status" class="hover:text-gray-900 dark:hover:text-white">Status</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center gap-2 rounded-md border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/5">
+            <svg class="h-4 w-4 hidden dark:block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14A8 8 0 1 1 11.1 3.41a1 1 0 0 0-.14-1.05A1 1 0 0 0 9.9 2a10 10 0 1 0 12.1 12.1 1 1 0 0 0-.36-1.1Z"/></svg>
+            <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18a1 1 0 0 1 1 1v1.05a1 1 0 1 1-2 0V19a1 1 0 0 1 1-1Zm0-14a1 1 0 0 1-1-1V1.95a1 1 0 0 1 2 0V3a1 1 0 0 1-1 1Zm9 9a1 1 0 0 1 1 1h1.05a1 1 0 1 1 0 2H22a1 1 0 0 1-1-1 1 1 0 0 1 1-1ZM2 12a1 1 0 0 1 1-1H1.95a1 1 0 1 1 0-2H3a1 1 0 0 1 1 1 1 1 0 0 1-1 1Zm15.66-7.66a1 1 0 0 1 1.41 0l.74-.74a1 1 0 1 1 1.41 1.41l-.74.74a1 1 0 1 1-1.41-1.41ZM4.78 19.22a1 1 0 0 1 1.41 0l.74.74a1 1 0 1 1-1.41 1.41l-.74-.74a1 1 0 0 1 0-1.41Zm0-14.44a1 1 0 0 1 0-1.41l-.74-.74A1 1 0 1 1 5.45 1.2l.74.74a1 1 0 0 1-1.41 1.41ZM18.2 18.2a1 1 0 0 1 1.41 0l.74.74a1 1 0 1 1-1.41 1.41l-.74-.74a1 1 0 0 1 0-1.41Z"/></svg>
+            <span class="sr-only">Theme</span>
+          </button>
+          <a href="#waitlist" class="inline-flex items-center rounded-md bg-gradient-to-r from-brand-600 to-indigo-600 px-3 py-1.5 text-sm font-semibold text-white shadow-soft hover:brightness-110">Join waitlist</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none bg-grid"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+        <div class="pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 lg:pb-24 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-gray-950/60 px-2.5 py-1 text-xs font-semibold text-gray-700 dark:text-gray-300 backdrop-blur">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Live signals online
+            </p>
+            <h1 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+              AURA A2.0
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600">AI‑native market terminal</span>
+            </h1>
+            <p class="mt-5 text-lg text-gray-600 dark:text-gray-300 max-w-xl">
+              Unifying agent intelligence, real‑time analytics, community collaboration, and a desktop shell — built for operators, not spectators.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#" class="inline-flex items-center rounded-md bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-black disabled:opacity-60 disabled:cursor-not-allowed dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100" aria-disabled="true">
+                Open Web Terminal
+                <svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 7h5a1 1 0 0 1 1 1v5a1 1 0 1 1-2 0V9.41l-7.3 7.3a1 1 0 0 1-1.4-1.42L15.6 8H13a1 1 0 1 1 0-2Z"/></svg>
+              </a>
+              <a href="#waitlist" class="inline-flex items-center rounded-md border border-black/10 dark:border-white/10 px-4 py-2.5 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5">
+                Preview roadmap
+              </a>
+            </div>
+            <div class="mt-8 grid grid-cols-2 gap-4 text-sm text-gray-600 dark:text-gray-300">
+              <div class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span> Persona agents: Flow, Macro, Sentiment, Risk</div>
+              <div class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> Overlays: heat maps, replay, alerts</div>
+              <div class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span> Supabase-auth community rooms</div>
+              <div class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Electron dev shell parity</div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="relative rounded-xl border border-black/10 dark:border-white/10 bg-white/80 dark:bg-gray-900/60 shadow-soft backdrop-blur overflow-hidden">
+              <div class="p-3 border-b border-black/10 dark:border-white/10 flex items-center gap-2 text-xs text-gray-500">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 font-medium">Terminal Preview</span>
+              </div>
+              <div class="p-6">
+                <div class="grid grid-cols-3 gap-4 text-xs">
+                  <div class="col-span-2 rounded-lg bg-gradient-to-br from-gray-900 to-gray-800 text-white p-4 dark:from-gray-800 dark:to-gray-700">
+                    <div class="text-[10px] text-emerald-300 mb-2">AgentRuns • GraphQL</div>
+                    <div class="space-y-2">
+                      <div class="rounded-md bg-white/10 p-3">
+                        <div class="text-xs font-semibold">Flow Sentinel</div>
+                        <div class="text-[11px] text-emerald-200">Detected cumulative CVD divergence vs. perp OI on BTC hourly</div>
+                      </div>
+                      <div class="rounded-md bg-white/10 p-3">
+                        <div class="text-xs font-semibold">Macro Strategist</div>
+                        <div class="text-[11px] text-emerald-200">UST 2y/10y steepening: risk-on window widening</div>
+                      </div>
+                      <div class="rounded-md bg-white/10 p-3">
+                        <div class="text-xs font-semibold">Sentiment Oracle</div>
+                        <div class="text-[11px] text-emerald-200">Negative funding normalizing across top alts</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="space-y-3">
+                    <div class="rounded-lg border border-black/10 dark:border-white/10 p-3">
+                      <div class="text-[10px] text-gray-500">Overlays</div>
+                      <div class="mt-2 h-16 rounded bg-gradient-to-br from-brand-200 to-indigo-200 dark:from-brand-800/50 dark:to-indigo-800/50"></div>
+                    </div>
+                    <div class="rounded-lg border border-black/10 dark:border-white/10 p-3">
+                      <div class="text-[10px] text-gray-500">Alerts</div>
+                      <div class="mt-2 grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="rounded bg-black/5 dark:bg-white/5 px-2 py-1">BTC OI spike</div>
+                        <div class="rounded bg-black/5 dark:bg-white/5 px-2 py-1">ETH heat map</div>
+                        <div class="rounded bg-black/5 dark:bg-white/5 px-2 py-1">Funding flip</div>
+                        <div class="rounded bg-black/5 dark:bg-white/5 px-2 py-1">USD liquidity</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -inset-x-6 -bottom-6 -z-10 blur-2xl opacity-50 bg-gradient-to-r from-brand-500 to-indigo-500 h-40 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Pillars -->
+    <section id="pillars" aria-labelledby="pillars-title" class="py-16 sm:py-20 lg:py-24 border-t border-black/5 dark:border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 id="pillars-title" class="text-2xl sm:text-3xl font-extrabold">Four pillars, one terminal</h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">Purpose‑built for live decisioning across liquidity, macro, sentiment, and risk.</p>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Agent Intelligence -->
+          <div id="agents" class="rounded-xl border border-black/10 dark:border-white/10 p-5">
+            <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-brand-500 to-indigo-500 text-white flex items-center justify-center">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 1 1 0 0 0-2 0 7 7 0 1 1-7-7 1 1 0 0 0 0-2Z"/><path d="M11 11V6a1 1 0 1 1 2 0v5a1 1 0 0 1-.3.7l-3 3a1 1 0 1 1-1.4-1.4l2.7-2.3Z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold">Agent Intelligence</h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Persona agents deliver live insights: Flow Sentinel, Macro Strategist, Sentiment Oracle, Risk Guardian.</p>
+          </div>
+          <!-- Market Analytics -->
+          <div id="analytics" class="rounded-xl border border-black/10 dark:border-white/10 p-5">
+            <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h16a1 1 0 1 1 0 2H5v14a1 1 0 1 1-2 0Z"/><path d="M7 19a1 1 0 0 1-1-1v-6a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1Zm5 0a1 1 0 0 1-1-1V9a1 1 0 1 1 2 0v9a1 1 0 0 1-1 1Zm5 0a1 1 0 0 1-1-1V6a1 1 0 1 1 2 0v12a1 1 0 0 1-1 1Z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold">Market Analytics</h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Real‑time overlays (heat maps, replay, alerts) backed by an ingestion stack: Kafka • Redis • Timescale.</p>
+          </div>
+          <!-- Community Link -->
+          <div id="community" class="rounded-xl border border-black/10 dark:border-white/10 p-5">
+            <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 8a5 5 0 1 1 10 0 5 5 0 0 1-10 0Zm-4 9a6 6 0 0 1 12 0 1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm13 1a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1Z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold">Community Link</h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Supabase‑authenticated rooms, livestream prep, monetised groups, and continuous feedback loops.</p>
+          </div>
+          <!-- Desktop Shell -->
+          <div id="desktop" class="rounded-xl border border-black/10 dark:border-white/10 p-5">
+            <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5v2h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2H6a2 2 0 0 1-2-2Z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold">Desktop Shell</h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Electron app mirrors the web terminal so operators can test offline builds before release.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Highlights -->
+    <section id="status" class="py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Status highlights</h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">What’s online now and what’s next.</p>
+        </div>
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17 4.83 12a1 1 0 1 0-1.41 1.41l5.17 5.17a1 1 0 0 0 1.41 0l10-10a1 1 0 0 0-1.41-1.41Z"/></svg>
+              <span><strong>AgentRuns GraphQL</strong> query is online — insight cards primed to replace placeholders.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17 4.83 12a1 1 0 1 0-1.41 1.41l5.17 5.17a1 1 0 0 0 1.41 0l10-10a1 1 0 0 0-1.41-1.41Z"/></svg>
+              <span><strong>Onboarding</strong> writes preferences to Supabase metadata.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg>
+              <span><strong>Community surfaces</strong> awaiting backend endpoints.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg>
+              <span><strong>Electron dev shell</strong> ensures desktop parity; packaging strategy pending.</span>
+            </li>
+          </ul>
+          <div class="rounded-xl border border-black/10 dark:border-white/10 p-6">
+            <div class="text-sm font-semibold">Ingestion stack</div>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <span class="inline-flex items-center gap-2 rounded-lg border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm"><span class="h-2 w-2 rounded-full bg-rose-500"></span>Kafka</span>
+              <span class="inline-flex items-center gap-2 rounded-lg border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm"><span class="h-2 w-2 rounded-full bg-amber-500"></span>Redis</span>
+              <span class="inline-flex items-center gap-2 rounded-lg border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Timescale</span>
+            </div>
+            <div class="mt-4 text-sm text-gray-600 dark:text-gray-300">Real‑time overlays, backfills, and alerting ride on this pipeline.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-black/5 dark:border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+          <span class="inline-block h-5 w-5 rounded bg-gradient-to-br from-brand-500 to-indigo-500"></span>
+          <span class="font-semibold">AURA A2.0</span>
+          <span class="opacity-70">© <span id="year"></span></span>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <a href="#status" class="hover:underline">Status</a>
+          <a href="#community" class="hover:underline">Community</a>
+          <a href="#" class="hover:underline">Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Helpers -->
+    <script>
+      // Year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Theme toggle
+      const toggle = document.getElementById('theme-toggle');
+      toggle?.addEventListener('click', () => {
+        const el = document.documentElement;
+        const isDark = el.classList.toggle('dark');
+        try { localStorage.setItem('aura-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      });
+    </script>
+  </body>
+</html>
